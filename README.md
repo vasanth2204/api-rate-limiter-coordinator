@@ -83,7 +83,7 @@ The package uses a JSON configuration file (`config.json`) to define rate limits
 - **`logging`**:
   - `log_file`: Name of the log file.
   - `log_level`: Logging level (e.g., `INFO`, `ERROR`).
-  - `log_dir`: Directory to store log files (default: `~/request_sentinal_logs`).
+  - `log_dir`: Directory used to store log files. Defaults to ( default: ~/request_sentinal_logs ) if not explicitly configured.
 
 ---
 
@@ -130,7 +130,7 @@ Logs are saved to the directory specified in the `log_dir` field of the configur
 ### **Advanced Features**
 
 #### **Dynamic Rate Limiting**
-The package dynamically adjusts rate limits based on server responses (e.g., `Retry-After` headers). This is handled automatically.
+The package automatically adjusts request intervals based on server responses, including HTTP status codes and Retry-After headers, helping prevent repeated rate-limit violations.
 
 #### **Proxy Rotation**
 If a proxy fails, the package rotates to the next available proxy. If no proxies are available, it falls back to making requests without a proxy.
@@ -195,7 +195,7 @@ print(f"Log file can be found at: {log_file_path}")
 - `CRITICAL`: Indicates critical errors that may stop the process.
 
 #### **Log Format**
-Logs are formatted as:
+Each log entry follows the following structured format:
 ```
 <timestamp> - <log_level> - <message> | Metadata: <metadata>
 ```
